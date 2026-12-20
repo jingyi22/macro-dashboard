@@ -1,0 +1,15 @@
+{
+  "name": "macro-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "全球宏观指标看板：利率、汇率、大宗商品、风险情绪与宏观数据，支持自定义日期区间查看曲线，每日自动更新",
+  "type": "module",
+  "scripts": {
+    "update": "node scripts/update-data.mjs",
+    "backfill": "node scripts/update-data.mjs --backfill",
+    "serve": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "echarts": "^5.6.0"
+  }
+}

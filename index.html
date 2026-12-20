@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>全球宏观指标看板</title>
+    <meta name="description" content="利率、汇率、大宗商品、风险情绪与宏观数据看板，支持自定义日期区间查看变化曲线，每日自动更新。" />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>全球宏观指标看板</h1>
+        <p class="sub">利率 · 汇率 · 大宗商品 · 风险情绪 · 宏观数据</p>
+      </div>
+      <div class="topmeta">
+        <span id="updated">数据更新：—</span>
+        <button type="button" id="refresh" class="ghost">重新载入</button>
+      </div>
+    </header>
+
+    <div id="banner" class="banner" hidden></div>
+
+    <section class="controls">
+      <div class="range">
+        <label>开始 <input type="date" id="start" /></label>
+        <label>结束 <input type="date" id="end" /></label>
+        <div class="quick" id="quick"></div>
+      </div>
+      <div class="mode">
+        <label class="check"><input type="checkbox" id="compare" /> 对比模式（可多选，按区间起点归一化）</label>
+        <button type="button" id="clear" class="ghost">清空选择</button>
+      </div>
+    </section>
+
+    <section class="panel chartpanel">
+      <div class="charthead">
+        <h2 id="chartTitle">点击下方指标查看曲线</h2>
+        <div id="chartStats" class="stats"></div>
+      </div>
+      <div id="chart" class="chart"></div>
+      <p class="hint">区间内可继续用鼠标滚轮 / 底部滑块缩放；双击滑块还原。</p>
+    </section>
+
+    <main id="groups"></main>
+
+    <footer class="foot">
+      <p>
+        数据源：美国财政部（国债收益率曲线）、纽约联储（SOFR）、美国劳工统计局（CPI/就业）、中债（国债与中短期票据收益率曲线）、东方财富数据中心（中国 CPI/PPI/PMI）、Yahoo Finance（汇率、商品、股指、ETF）。
+      </p>
+      <p>数据每日自动更新，单个数据源失败时保留历史数据并标注「未更新」。仅供研究参考，不构成投资建议。</p>
+    </footer>
+
+    <script src="assets/vendor/echarts.min.js"></script>
+    <script src="data/indicators.js"></script>
+    <script src="assets/app.js"></script>
+  </body>
+</html>
