@@ -1,0 +1,19 @@
+.github/workflows/update-data.yml
+  s_8d26329e210a03::t_3473d9814627a6 41-67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.56-trip",
+  "base_commit_sha": "d49c0fe2c71abd3ecd13cf37998c1dd38d20c9cb",
+  "prompts": {},
+  "sessions": {
+    "s_8d26329e210a03": {
+      "agent_id": {
+        "tool": "chengxiaobang",
+        "id": "s_4d35rkfdywbj",
+        "model": "MiniMax-M4"
+      },
+      "human_author": "jingyi22 <jingyi22@users.noreply.github.com>"
+    }
+  }
+}
