@@ -38,3 +38,30 @@ jobs:
           git commit -m "chore: 更新指标数据 $(TZ=Asia/Shanghai date +%F)"
           git pull --rebase origin main
           git push
+
+  # 用 GITHUB_TOKEN 推送不会触发 push 事件，所以数据更新后在这里显式部署一次，
+  # 否则线上页面会一直停留在旧数据上。
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
